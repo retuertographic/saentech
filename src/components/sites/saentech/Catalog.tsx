@@ -2,11 +2,11 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import { INITIAL_PRODUCTS, products } from "./data";
+import type { Product } from "./data";
 import { ChevronIcon } from "./icons";
 
-export function Catalog() {
-  const [count, setCount] = useState(INITIAL_PRODUCTS);
+export function Catalog({ products, initial }: { products: Product[]; initial: number }) {
+  const [count, setCount] = useState(initial);
   const trackRef = useRef<HTMLDivElement>(null);
   const shown = products.slice(0, count);
 

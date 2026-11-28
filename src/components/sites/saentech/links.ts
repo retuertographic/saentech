@@ -1,11 +1,11 @@
-// Outbound destinations from https://www.saentech.com/ (only the homepage is cloned)
+// Destinations from https://www.saentech.com/ — every page of the site is cloned locally
 export const SITE = "https://www.saentech.com";
 
 export const navLinks = [
   { label: "Inicio", href: "/" },
-  { label: "Conócenos", href: `${SITE}/conocenos/` },
-  { label: "Saentech PRO", href: `${SITE}/saentech-pro/` },
-  { label: "Catálogo", href: `${SITE}/catalogo/` },
+  { label: "Conócenos", href: "/conocenos/" },
+  { label: "Saentech PRO", href: "/saentech-pro/" },
+  { label: "Catálogo", href: "/catalogo/" },
   { label: "Contacto", href: "/contacto/" },
   { label: "BAJO PEDIDO", href: "https://bajopedido.saentech.com/login" },
 ];

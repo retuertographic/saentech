@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { asset } from "./asset";
 import { ClockIcon, PhoneIcon, PinIcon } from "./icons";
-import { SITE, contactInfo } from "./links";
+import { contactInfo } from "./links";
 import { SocialIcons } from "./shared";
 
 export function Footer() {
@@ -35,10 +35,10 @@ export function Footer() {
         </ul>
         <ul className="st-footer__legal">
           <li>
-            <a href={`${SITE}/politica-privacidad/`}>Política de privacidad</a>
+            <Link href="/politica-privacidad/">Política de privacidad</Link>
           </li>
           <li>
-            <a href={`${SITE}/politica-de-cookies/`}>Política de cookies</a>
+            <Link href="/politica-de-cookies/">Política de cookies</Link>
           </li>
         </ul>
         <a className="st-footer__powered" href="https://www.sysprovider.es/" target="_blank" rel="noopener noreferrer">

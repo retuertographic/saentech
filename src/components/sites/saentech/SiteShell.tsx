@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { asset } from "./asset";
-import { cyGrotesk, openSauce, telegraf } from "./fonts";
+import { cyGrotesk, ekitIcons, montserratAlternates, openSauce, telegraf } from "./fonts";
 import { Footer } from "./Footer";
 import "./saentech.css";
 
@@ -8,7 +8,7 @@ import "./saentech.css";
 export function SiteShell({ children }: { children: ReactNode }) {
   return (
     <div
-      className={`st-root ${cyGrotesk.variable} ${openSauce.variable} ${telegraf.variable}`}
+      className={`st-root ${cyGrotesk.variable} ${openSauce.variable} ${telegraf.variable} ${montserratAlternates.variable} ${ekitIcons.variable}`}
       style={{ ["--st-icon-bg" as string]: `url("${asset("/sites/saentech/icons/icono-fondo.svg")}")` }}
     >
       {children}

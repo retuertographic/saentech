@@ -23,6 +23,19 @@ export const openSauce = localFont({
   display: "swap",
 });
 
+export const montserratAlternates = localFont({
+  src: [{ path: "./fonts/MontserratAlternates-Black.woff2", weight: "900" }],
+  variable: "--st-font-numbers",
+  display: "swap",
+});
+
+// Subset of the ElementsKit icon font used by Saentech PRO (cogwheel, presentation, lock, laptop)
+export const ekitIcons = localFont({
+  src: [{ path: "./fonts/ekiticons-subset.woff2", weight: "400" }],
+  variable: "--st-font-icons",
+  display: "block",
+});
+
 export const telegraf = localFont({
   src: [
     { path: "./fonts/PPTelegraf-Ultralight.ttf", weight: "300" },

@@ -3,7 +3,7 @@ import { BrandMarquee } from "./BrandMarquee";
 import { Catalog } from "./Catalog";
 import { Header } from "./Header";
 import { HeroSlider } from "./HeroSlider";
-import { SITE } from "./links";
+import { heroSlides, INITIAL_PRODUCTS, products } from "./data";
 import { CircleCta, SocialIcons } from "./shared";
 import { asset } from "./asset";
 import { SiteShell } from "./SiteShell";
@@ -29,13 +29,13 @@ export function SaentechHome() {
       <div className="st-top">
         <Header />
         <section className="st-hero">
-          <HeroSlider />
+          <HeroSlider slides={heroSlides} />
           <div className="st-hero__copy">
             <SocialIcons className="st-social--hero" />
             <p className="st-hero__kicker">Sector tecnológico</p>
             <h1 className="st-hero__title">Saentech</h1>
             <h2 className="st-hero__subtitle">mayorista y distribuidor informático</h2>
-            <CircleCta href={`${SITE}/catalogo/`} label="Catálogo" variant="navy" />
+            <CircleCta href="/catalogo/" label="Catálogo" variant="navy" />
           </div>
         </section>
       </div>
@@ -53,7 +53,7 @@ export function SaentechHome() {
           ))}
         </ul>
         <div className="st-center">
-          <CircleCta href={`${SITE}/saentech-pro/`} label="Servicios" />
+          <CircleCta href="/saentech-pro/" label="Servicios" />
         </div>
       </section>
 
@@ -102,7 +102,7 @@ export function SaentechHome() {
       <section className="st-catalog-section">
         <h2 className="st-outline-title">Nuestro catálogo</h2>
         <h3 className="st-subtitle">Disponemos de productos de última generación</h3>
-        <Catalog />
+        <Catalog products={products} initial={INITIAL_PRODUCTS} />
       </section>
     </SiteShell>
   );

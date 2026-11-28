@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type FormEvent } from "react";
-import { SITE, WHATSAPP_NUMBER } from "./links";
+import { WHATSAPP_NUMBER } from "./links";
 
 const QUERY_TYPES = ["Comercial", "Técnico", "Seleccionar"];
 
@@ -74,9 +75,9 @@ export function ContactForm() {
           <input type="checkbox" name="privacy" required />
           <span>
             He leído y acepto la{" "}
-            <a href={`${SITE}/politica-privacidad/`} target="_blank" rel="noopener noreferrer">
+            <Link href="/politica-privacidad/" target="_blank">
               política de privacidad
-            </a>
+            </Link>
           </span>
         </label>
       </fieldset>

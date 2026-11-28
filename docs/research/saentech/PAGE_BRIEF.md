@@ -36,3 +36,15 @@ Sections: map (Google Maps embed, dimmed) + contact data, "¿Quieres comprar nue
 - On submit (email and privacy checkbox required, native validation), all fields are sent to WhatsApp:
   it opens `https://wa.me/34922616266?text=…` with a formatted message (number in `links.ts` → `WHATSAPP_NUMBER`).
 - This is the only form on saentech.com (home, Conócenos, Saentech PRO, Catálogo and legal pages have none).
+
+## Remaining pages (full-site clone)
+| Source | Local route | Components |
+| --- | --- | --- |
+| /conocenos/ | `src/app/conocenos` | `AboutPage`, `RotatingHeadline` (robot screen "Más de / 15 años / de / experiencia" swirl), team grid with hover card (name, role, mail) |
+| /saentech-pro/ | `src/app/saentech-pro` | `ProPage`, `ServiceInfo` (4 "Más información" popups), software download area, page menu above the footer (as on the source) |
+| /catalogo/ | `src/app/catalogo` | `CatalogPage` (5-slide hero slider, 44 products with "Cargar más", 40-logo brand grid) |
+| /politica-privacidad/, /politica-de-cookies/ | `src/app/politica-*` | `LegalPage` + text in `pagesData.ts` |
+
+- Data for these pages lives in `src/components/sites/saentech/pagesData.ts`.
+- Icons on Saentech PRO use a 5-glyph subset of the source's ElementsKit icon font (`fonts/ekiticons-subset.woff2`); the step numbers use Montserrat Alternates Black from the source.
+- All internal links (menu, footer legal links, CTAs) now point to local routes. External ones (Bajo pedido, client access, social, software downloads) keep their real destinations.
