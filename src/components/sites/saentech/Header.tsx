@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { BurgerIcon, CloseIcon, PhoneIcon, ClockIcon } from "./icons";
 import { clientAccessUrl, contactInfo, navLinks } from "./links";
 import { CircleCta } from "./shared";
+import { asset } from "./asset";
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -22,7 +23,7 @@ export function Header() {
       <div className="st-header__inner">
         <Link href="/" className="st-header__logo" aria-label="Saentech inicio">
           <Image
-            src="/sites/saentech/img/logotipo-saentech.png"
+            src={asset("/sites/saentech/img/logotipo-saentech.png")}
             alt="Saentech"
             width={653}
             height={195}

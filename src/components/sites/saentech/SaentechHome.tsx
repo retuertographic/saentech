@@ -7,6 +7,8 @@ import { HeroSlider } from "./HeroSlider";
 import { ClockIcon, PhoneIcon, PinIcon } from "./icons";
 import { SITE, contactInfo } from "./links";
 import { CircleCta, SocialIcons } from "./shared";
+import { asset } from "./asset";
+import { cyGrotesk, openSauce, telegraf } from "./fonts";
 import "./saentech.css";
 
 const benefits = [
@@ -26,7 +28,10 @@ const steps = [
 
 export function SaentechHome() {
   return (
-    <div className="st-root">
+    <div
+      className={`st-root ${cyGrotesk.variable} ${openSauce.variable} ${telegraf.variable}`}
+      style={{ ["--st-icon-bg" as string]: `url("${asset("/sites/saentech/icons/icono-fondo.svg")}")` }}
+    >
       <div className="st-top">
         <Header />
         <section className="st-hero">
@@ -47,7 +52,7 @@ export function SaentechHome() {
           {benefits.map((b) => (
             <li key={b.label}>
               <div className="st-benefits__icon">
-                <Image src={`/sites/saentech/icons/${b.icon}`} alt="" width={190} height={172} />
+                <Image src={asset(`/sites/saentech/icons/${b.icon}`)} alt="" width={190} height={172} />
               </div>
               <p>{b.label}</p>
             </li>
@@ -72,7 +77,7 @@ export function SaentechHome() {
           </div>
         </div>
         <div className="st-islands__map">
-          <Image src="/sites/saentech/img/mapa-canarias-lineas.png" alt="Mapa de las Islas Canarias" width={624} height={411} />
+          <Image src={asset("/sites/saentech/img/mapa-canarias-lineas.png")} alt="Mapa de las Islas Canarias" width={624} height={411} />
         </div>
       </section>
 
@@ -109,7 +114,7 @@ export function SaentechHome() {
       <footer className="st-footer">
         <div className="st-footer__brand">
           <Link href="/" aria-label="Saentech inicio">
-            <Image src="/sites/saentech/img/logotipo-vertical.png" alt="Saentech" width={388} height={369} />
+            <Image src={asset("/sites/saentech/img/logotipo-vertical.png")} alt="Saentech" width={388} height={369} />
           </Link>
           <ul>
             <li>mayorista en tecnología</li>
