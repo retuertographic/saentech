@@ -353,6 +353,98 @@
 .st-footer__legal a:hover, .st-footer__powered:hover { text-decoration: underline; }
 .st-footer__powered { margin-top: 22px; font-size: 14px; font-weight: 700; }
 
+/* ---------- Contact page ---------- */
+.st-contact-hero {
+  min-height: 749px;
+  padding: 37px 10px 37px 37px;
+  display: grid; grid-template-columns: 646px 1fr; gap: 47px; align-items: start;
+}
+.st-contact-hero__map {
+  height: 675px; border-radius: 24px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,.7);
+}
+.st-contact-hero__map iframe { display: block; width: 100%; height: 100%; border: 0; filter: brightness(.65) saturate(.5); transition: filter .3s; }
+.st-contact-hero__map:hover iframe { filter: none; }
+.st-contact-hero__copy { padding-top: 34px; }
+.st-contact-hero__kicker {
+  margin-top: 17px;
+  font-family: var(--st-display); font-size: 30px; font-weight: 700;
+  line-height: 39px; letter-spacing: 2px; text-transform: uppercase;
+}
+.st-contact-hero__title {
+  margin-top: 18px; max-width: 700px;
+  font-family: var(--st-display); font-size: 75px; font-weight: 700;
+  line-height: 97.5px; letter-spacing: 1px; text-transform: uppercase;
+  color: transparent; -webkit-text-stroke: 2px #fff;
+}
+.st-contact-hero__lead {
+  margin-top: 20px; max-width: 560px;
+  font-size: 20px; font-weight: 600; line-height: 26px; letter-spacing: 2px;
+}
+.st-contact-hero__info { margin-top: 36px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.8); }
+.st-contact-hero__info li { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 400; line-height: 50px; }
+.st-contact-hero__info svg { width: 25px; height: 25px; flex: none; }
+
+.st-contact-main {
+  background: linear-gradient(180deg, #1e3a5f 0%, #1d1d1b 50%, #1d1d1b 100%);
+  padding: 90px 40px 160px;
+}
+.st-contact-main__title {
+  max-width: 900px; margin: 0 auto;
+  font-family: var(--st-display); font-size: 35px; font-weight: 700;
+  line-height: 45.5px; letter-spacing: 2px; text-transform: uppercase; text-align: center;
+}
+.st-contact-main__lead { margin-top: 20px; text-align: center; font-size: 20px; font-weight: 600; line-height: 26px; letter-spacing: 2px; }
+.st-contact-steps {
+  max-width: 1180px; margin: 21px auto 0;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+}
+.st-contact-steps h3 {
+  font-family: var(--st-display); font-size: 16px; font-weight: 700;
+  line-height: 20.8px; letter-spacing: 2px; text-transform: uppercase;
+}
+.st-contact-steps p {
+  margin-top: 28px; max-width: 380px;
+  font-family: var(--st-font-lead), sans-serif; font-size: 16px; font-weight: 400;
+  line-height: 25px; letter-spacing: 2px;
+}
+
+.st-form { max-width: 880px; margin: 130px auto 0; display: flex; flex-direction: column; gap: 30px; }
+.st-form__field { display: flex; flex-direction: column; border: 0; margin: 0; padding: 0; min-width: 0; }
+.st-form__field > label:not(.st-form__check), .st-form__field > legend {
+  padding: 0 0 10px; font-size: 14px; font-weight: 600; line-height: 14px;
+  letter-spacing: 1px; text-transform: uppercase; color: #fff;
+}
+.st-form .is-required::after { content: "*"; color: #e00; margin-left: 6px; }
+.st-form input[type="text"], .st-form input[type="email"], .st-form select, .st-form textarea {
+  width: 100%; font-family: var(--st-body); font-size: 16px; font-weight: 400; line-height: 22.4px;
+  color: #fff; background: transparent;
+  border: 2px solid #fff; border-radius: 10px; padding: 8px 16px;
+  outline: none; transition: border-color .2s, box-shadow .2s;
+}
+.st-form textarea { padding: 5px 14px; min-height: 104px; resize: vertical; }
+.st-form input::placeholder, .st-form textarea::placeholder { color: rgba(255,255,255,.7); }
+.st-form input:focus, .st-form select:focus, .st-form textarea:focus { border-color: var(--st-lime); box-shadow: 0 0 0 1px var(--st-lime); }
+.st-form__select { position: relative; }
+.st-form__select::after {
+  content: ""; position: absolute; right: 12px; top: 50%; transform: translateY(-25%);
+  border: 5px solid transparent; border-top-color: #fff; pointer-events: none;
+}
+.st-form select { appearance: none; height: 40px; padding: 5px 30px 5px 14px; cursor: pointer; }
+.st-form select option { color: #1d1d1b; }
+.st-form__check { display: flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 400; cursor: pointer; }
+.st-form__check input { width: 13px; height: 13px; margin: 0; accent-color: var(--st-lime); }
+.st-form__check a { text-decoration: underline; }
+.st-form__submit {
+  height: 40px; border-radius: 30px; border: 2px solid var(--st-lime); background: var(--st-lime);
+  color: #fff; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  font-family: var(--st-body); font-size: 16px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+  transition: filter .2s;
+}
+.st-form__submit:hover { filter: brightness(1.08); }
+.st-form__notice { font-size: 15px; font-weight: 400; line-height: 1.5; color: var(--st-lime); text-align: center; }
+
 /* ---------- Tablet ---------- */
 @media (max-width: 1280px) {
   .st-hero { grid-template-columns: minmax(0, 46%) 1fr; padding-inline: 40px; }
@@ -370,6 +462,9 @@
 }
 
 @media (max-width: 1024px) {
+  .st-contact-hero { grid-template-columns: 1fr; padding: 30px 40px 60px; }
+  .st-contact-hero__map { height: 420px; }
+  .st-contact-steps { grid-template-columns: 1fr; gap: 40px; }
   .st-hero { grid-template-columns: 1fr; padding-top: 30px; }
   .st-slider { max-width: 560px; }
   .st-islands { grid-template-columns: 1fr; }
@@ -379,6 +474,16 @@
 
 /* ---------- Mobile ---------- */
 @media (max-width: 767px) {
+  .st-contact-hero { padding: 20px 20px 60px; gap: 10px; min-height: 0; }
+  .st-contact-hero__map { height: 340px; border-radius: 20px; }
+  .st-contact-hero__kicker { font-size: 20px; line-height: 1.3; }
+  .st-contact-hero__title { font-size: 38px; line-height: 1.3; -webkit-text-stroke-width: 1.5px; }
+  .st-contact-hero__lead { font-size: 17px; line-height: 24px; letter-spacing: 1px; }
+  .st-contact-hero__info li { font-size: 15px; line-height: 22px; margin-bottom: 18px; align-items: flex-start; }
+  .st-contact-main { padding: 60px 20px 100px; }
+  .st-contact-main__title { font-size: 24px; line-height: 1.3; }
+  .st-contact-main__lead { font-size: 16px; }
+  .st-form { margin-top: 70px; }
   .st-header__inner { height: 96px; padding: 0 20px 0 30px; }
   .st-header__logo img { width: 145px; }
   .st-burger { width: 48px; height: 48px; }

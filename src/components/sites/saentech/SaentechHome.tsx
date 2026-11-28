@@ -1,15 +1,12 @@
 import Image from "next/image";
-import Link from "next/link";
 import { BrandMarquee } from "./BrandMarquee";
 import { Catalog } from "./Catalog";
 import { Header } from "./Header";
 import { HeroSlider } from "./HeroSlider";
-import { ClockIcon, PhoneIcon, PinIcon } from "./icons";
-import { SITE, contactInfo } from "./links";
+import { SITE } from "./links";
 import { CircleCta, SocialIcons } from "./shared";
 import { asset } from "./asset";
-import { cyGrotesk, openSauce, telegraf } from "./fonts";
-import "./saentech.css";
+import { SiteShell } from "./SiteShell";
 
 const benefits = [
   { icon: "icono-rayo.svg", label: "Envíos 24/48h" },
@@ -28,10 +25,7 @@ const steps = [
 
 export function SaentechHome() {
   return (
-    <div
-      className={`st-root ${cyGrotesk.variable} ${openSauce.variable} ${telegraf.variable}`}
-      style={{ ["--st-icon-bg" as string]: `url("${asset("/sites/saentech/icons/icono-fondo.svg")}")` }}
-    >
+    <SiteShell>
       <div className="st-top">
         <Header />
         <section className="st-hero">
@@ -101,7 +95,7 @@ export function SaentechHome() {
           ))}
         </ol>
         <div className="st-process__cta">
-          <CircleCta href={`${SITE}/contacto/#formulario`} label="Darse de alta" />
+          <CircleCta href="/contacto/#formulario" label="Darse de alta" />
         </div>
       </section>
 
@@ -110,46 +104,6 @@ export function SaentechHome() {
         <h3 className="st-subtitle">Disponemos de productos de última generación</h3>
         <Catalog />
       </section>
-
-      <footer className="st-footer">
-        <div className="st-footer__brand">
-          <Link href="/" aria-label="Saentech inicio">
-            <Image src={asset("/sites/saentech/img/logotipo-vertical.png")} alt="Saentech" width={388} height={369} />
-          </Link>
-          <ul>
-            <li>mayorista en tecnología</li>
-            <li>servicio técnico oficial</li>
-          </ul>
-        </div>
-        <div className="st-footer__info">
-          <SocialIcons className="st-social--footer" />
-          <ul className="st-footer__contact">
-            <li>
-              <PhoneIcon /> <a href="tel:922616266">{contactInfo.phone}</a>
-            </li>
-            <li>
-              <ClockIcon /> {contactInfo.hours}
-            </li>
-            <li>
-              <ClockIcon /> {contactInfo.summerHours}
-            </li>
-            <li>
-              <PinIcon /> {contactInfo.address}
-            </li>
-          </ul>
-          <ul className="st-footer__legal">
-            <li>
-              <a href={`${SITE}/politica-privacidad/`}>Política de privacidad</a>
-            </li>
-            <li>
-              <a href={`${SITE}/politica-de-cookies/`}>Política de cookies</a>
-            </li>
-          </ul>
-          <a className="st-footer__powered" href="https://www.sysprovider.es/" target="_blank" rel="noopener noreferrer">
-            Powered by Sysprovider
-          </a>
-        </div>
-      </footer>
-    </div>
+    </SiteShell>
   );
 }

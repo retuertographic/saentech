@@ -6,7 +6,7 @@ export const navLinks = [
   { label: "Conócenos", href: `${SITE}/conocenos/` },
   { label: "Saentech PRO", href: `${SITE}/saentech-pro/` },
   { label: "Catálogo", href: `${SITE}/catalogo/` },
-  { label: "Contacto", href: `${SITE}/contacto/` },
+  { label: "Contacto", href: "/contacto/" },
   { label: "BAJO PEDIDO", href: "https://bajopedido.saentech.com/login" },
 ];
 
@@ -26,3 +26,6 @@ export const contactInfo = {
   summerHours: "Julio y Agosto L-J: 08:00 - 16:00 | V: 08:00 - 14:00",
   address: "C/Tijarafe, 23 Polígono Industrial Los Majuelos La Laguna Tenerife",
 };
+
+// Form submissions open a WhatsApp chat with this number (international format, digits only).
+export const WHATSAPP_NUMBER = "34922616266";

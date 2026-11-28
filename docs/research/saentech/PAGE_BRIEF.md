@@ -26,3 +26,13 @@ Off-canvas menu (Esc/overlay/close), slider autoplay/dots/next, CTA hover (circl
 - Only the homepage is cloned; other pages (Conócenos, Saentech PRO, Catálogo, Contacto, legal) link to the live site.
 - "Cargar más" on the source fetches more products via AJAX; the clone ships the 40 products present in the initial HTML.
 - Product cards have no links on the source, so none here either.
+
+## /contacto (https://www.saentech.com/contacto/)
+Local route: `src/app/contacto/page.tsx` → `ContactPage.tsx` + `ContactForm.tsx`.
+Sections: map (Google Maps embed, dimmed) + contact data, "¿Quieres comprar nuestros productos?" 3 steps, contact form, footer.
+
+### Form behaviour (changed on request)
+- The source form posts to WordPress/Elementor and is protected by Google reCAPTCHA. The clone has **no reCAPTCHA**.
+- On submit (email and privacy checkbox required, native validation), all fields are sent to WhatsApp:
+  it opens `https://wa.me/34922616266?text=…` with a formatted message (number in `links.ts` → `WHATSAPP_NUMBER`).
+- This is the only form on saentech.com (home, Conócenos, Saentech PRO, Catálogo and legal pages have none).

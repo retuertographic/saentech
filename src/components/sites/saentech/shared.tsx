@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowIcon, FacebookIcon, InstagramIcon, LinkedinIcon, XIcon } from "./icons";
 import { socialLinks } from "./links";
 
@@ -34,14 +35,23 @@ type CtaProps = {
 };
 
 export function CircleCta({ href, label, variant = "lime", small, external }: CtaProps) {
-  return (
-    <a
-      href={href}
-      className={`st-cta st-cta--${variant}${small ? " st-cta--small" : ""}`}
-      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-    >
+  const className = `st-cta st-cta--${variant}${small ? " st-cta--small" : ""}`;
+  const content = (
+    <>
       <span>{label}</span>
       <ArrowIcon />
+    </>
+  );
+  if (href.startsWith("/")) {
+    return (
+      <Link href={href} className={className}>
+        {content}
+      </Link>
+    );
+  }
+  return (
+    <a href={href} className={className} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+      {content}
     </a>
   );
 }
