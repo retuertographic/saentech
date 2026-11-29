@@ -21,7 +21,7 @@ export function Catalog({ products, initial }: { products: Product[]; initial: n
       <button type="button" className="st-catalog__arrow st-catalog__arrow--prev" aria-label="Anterior" onClick={() => scrollBy(-1)}>
         <ChevronIcon />
       </button>
-      <div className="st-catalog__grid" ref={trackRef}>
+      <div className="st-catalog__grid" ref={trackRef} tabIndex={0} role="region" aria-label="Productos del catálogo">
         {shown.map((p) => (
           <article className="st-card" key={p.code + p.name}>
             <span className="st-card__code">Código: {p.code}</span>

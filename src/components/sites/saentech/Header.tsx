@@ -23,7 +23,7 @@ export function Header() {
       <div className="st-header__inner">
         <Link href="/" className="st-header__logo" aria-label="Saentech inicio">
           <Image
-            src={asset("/sites/saentech/img/logotipo-saentech.png")}
+            src={asset("/sites/saentech/img/logotipo-saentech.webp")}
             alt="Saentech"
             width={653}
             height={195}

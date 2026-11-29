@@ -71,7 +71,7 @@ export function SaentechHome() {
           </div>
         </div>
         <div className="st-islands__map">
-          <Image src={asset("/sites/saentech/img/mapa-canarias-lineas.png")} alt="Mapa de las Islas Canarias" width={624} height={411} />
+          <Image src={asset("/sites/saentech/img/mapa-canarias-lineas.webp")} alt="Mapa de las Islas Canarias" width={624} height={411} />
         </div>
       </section>
 

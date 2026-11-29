@@ -10,17 +10,17 @@ import { SiteShell } from "./SiteShell";
 const downloads = [
   {
     name: "SupRemo",
-    logo: "/sites/saentech/img/LOGOTIPO-SUPREMO-1024x410.png",
+    logo: "/sites/saentech/img/LOGOTIPO-SUPREMO-1024x410.webp",
     href: "https://www.supremocontrol.com/es/descarga-supremo/windows/",
   },
   {
     name: "AnyDesk",
-    logo: "/sites/saentech/img/LOGOTIPO-ANYDESK-1024x410.png",
+    logo: "/sites/saentech/img/LOGOTIPO-ANYDESK-1024x410.webp",
     href: "https://anydesk.com/es/downloads/thank-you?dv=win_exe",
   },
   {
     name: "TeamViewer",
-    logo: "/sites/saentech/img/LOGOTIPO-TEAM-VIWER-1024x410.png",
+    logo: "/sites/saentech/img/LOGOTIPO-TEAM-VIWER-1024x410.webp",
     href: "https://www.teamviewer.com/es/download/macos/",
   },
 ];

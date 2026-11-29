@@ -48,3 +48,10 @@ Sections: map (Google Maps embed, dimmed) + contact data, "¿Quieres comprar nue
 - Data for these pages lives in `src/components/sites/saentech/pagesData.ts`.
 - Icons on Saentech PRO use a 5-glyph subset of the source's ElementsKit icon font (`fonts/ekiticons-subset.woff2`); the step numbers use Montserrat Alternates Black from the source.
 - All internal links (menu, footer legal links, CTAs) now point to local routes. External ones (Bajo pedido, client access, social, software downloads) keep their real destinations.
+
+## Optimisation and contrast pass (deviations from the source, on request)
+- **Contrast:** the brand gradients ended in `#BDD346`, where white text dropped to ~1.6:1. Every gradient that carries text now ends in `--st-lime-deep: #5e7f12` (white ≥ 4.5:1 across the whole gradient). The footer text is now white with lime icons/hover. The PRO page menu grey, the "Cargar más"/"Más información" pills and the contact "Enviar" button were also fixed. Lime (`#BDD346`) is kept for accents on dark backgrounds.
+- **Accessibility:** `<main>` landmark, visible keyboard focus, 24px hit area on slider dots, focusable mobile catalog carousel, slider pauses on hover/focus. axe-core: 0 violations on all 7 pages (desktop and mobile); Lighthouse accessibility 100.
+- **Images:** all photos/logos converted to WebP and resized to 2× their displayed size (9.9 MB → 2.2 MB). The hero sliders only download the visible and next banner.
+- **Fonts:** TTF → WOFF2 subset to Latin, unused faces removed (CY Grotesk Medium, Open Sauce Light, Telegraf Ultralight) and secondary fonts no longer preloaded (788 KB → 146 KB). The template's unused Geist fonts were removed.
+- Result (Lighthouse mobile, local static build): home page weight 5.4 MB → 1.1 MB; LCP ~11 s → ~5 s.

@@ -10,7 +10,7 @@ export function Footer() {
     <footer className="st-footer">
       <div className="st-footer__brand">
         <Link href="/" aria-label="Saentech inicio">
-          <Image src={asset("/sites/saentech/img/logotipo-vertical.png")} alt="Saentech" width={388} height={369} />
+          <Image src={asset("/sites/saentech/img/logotipo-vertical.webp")} alt="Saentech" width={388} height={369} />
         </Link>
         <ul>
           <li>mayorista en tecnología</li>

@@ -9,9 +9,9 @@ export function SiteShell({ children }: { children: ReactNode }) {
   return (
     <div
       className={`st-root ${cyGrotesk.variable} ${openSauce.variable} ${telegraf.variable} ${montserratAlternates.variable} ${ekitIcons.variable}`}
-      style={{ ["--st-icon-bg" as string]: `url("${asset("/sites/saentech/icons/icono-fondo.svg")}")` }}
+      style={{ ["--st-icon-bg" as string]: `url("${asset("/sites/saentech/icons/icono-fondo.webp")}")` }}
     >
-      {children}
+      <main>{children}</main>
       <Footer />
     </div>
   );
