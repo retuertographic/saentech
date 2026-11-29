@@ -177,7 +177,7 @@
   border: 1px solid rgba(255,255,255,.7);
   background: rgba(255,255,255,.1);
 }
-.st-slider__img { object-fit: cover; opacity: 0; transition: opacity 1s ease; }
+.st-slider__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s ease; }
 .st-slider__img.is-active { opacity: 1; }
 .st-slider__dots {
   position: absolute; left: 0; right: 0; bottom: 7px;

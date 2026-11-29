@@ -1,14 +1,24 @@
 "use client";
 
-import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
+import { preload } from "react-dom";
 import { ChevronIcon } from "./icons";
 
 const INTERVAL = 5000;
+const SIZES = "(max-width: 767px) calc(100vw - 40px), (max-width: 1280px) 46vw, 515px";
+
+/** Every banner is published at 520/720/1040px (`name-520.webp`, `name-720.webp`, `name.webp`). */
+function srcSetFor(src: string): string {
+  const base = src.replace(/\.webp$/, "");
+  return `${base}-520.webp 520w, ${base}-720.webp 720w, ${src} 1040w`;
+}
 
 type HeroSliderProps = { slides: string[]; variant?: "home" | "catalog" };
 
 export function HeroSlider({ slides: heroSlides, variant = "home" }: HeroSliderProps) {
+  // Preload the first banner (the page's LCP image) with the same responsive candidates.
+  preload(heroSlides[0], { as: "image", imageSrcSet: srcSetFor(heroSlides[0]), imageSizes: SIZES, fetchPriority: "high" });
+
   const count = heroSlides.length;
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -42,13 +52,19 @@ export function HeroSlider({ slides: heroSlides, variant = "home" }: HeroSliderP
       <div className="st-slider__frame">
         {heroSlides.map((src, i) =>
           seen.has(i) ? (
-            <Image
+            // A plain <img> with srcset: next/image can't generate responsive variants in a static export.
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
               key={src}
               src={src}
+              srcSet={srcSetFor(src)}
+              sizes={SIZES}
               alt=""
-              fill
-              sizes="(max-width: 767px) 92vw, 515px"
-              priority={i === 0}
+              width={1040}
+              height={1040}
+              decoding="async"
+              loading={i === 0 ? "eager" : "lazy"}
+              fetchPriority={i === 0 ? "high" : "auto"}
               className={`st-slider__img${i === index ? " is-active" : ""}`}
             />
           ) : null,
