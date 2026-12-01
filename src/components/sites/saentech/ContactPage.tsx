@@ -2,11 +2,10 @@ import { ContactForm } from "./ContactForm";
 import { Header } from "./Header";
 import { ClockIcon, PhoneIcon, PinIcon } from "./icons";
 import { contactInfo } from "./links";
+import { MapEmbed } from "./MapEmbed";
 import { SocialIcons } from "./shared";
 import { SiteShell } from "./SiteShell";
-
-const MAP_SRC =
-  "https://maps.google.com/maps?q=Los%20Majuelos%2C%20C.%20Tijarafe%2C%2023%2C%2038108%20La%20Laguna%2C%20Santa%20Cruz%20de%20Tenerife&t=m&z=12&output=embed&iwloc=near";
+import { StructuredData } from "./StructuredData";
 
 const steps = [
   {
@@ -26,16 +25,12 @@ const steps = [
 export function ContactPage() {
   return (
     <SiteShell>
+      <StructuredData />
       <div className="st-top">
         <Header />
         <section className="st-contact-hero">
           <div className="st-contact-hero__map">
-            <iframe
-              src={MAP_SRC}
-              title="Los Majuelos, C. Tijarafe, 23, 38108 La Laguna, Santa Cruz de Tenerife"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
+            <MapEmbed />
           </div>
           <div className="st-contact-hero__copy">
             <SocialIcons className="st-social--hero" />

@@ -374,8 +374,26 @@
   height: 675px; border-radius: 24px; overflow: hidden;
   border: 1px solid rgba(255,255,255,.7);
 }
-.st-contact-hero__map iframe { display: block; width: 100%; height: 100%; border: 0; filter: brightness(.65) saturate(.5); transition: filter .3s; }
-.st-contact-hero__map:hover iframe { filter: none; }
+.st-contact-hero__map iframe { display: block; width: 100%; height: 100%; border: 0; }
+.st-mapfacade {
+  height: 100%; padding: 40px; text-align: center; color: #fff;
+  position: relative; isolation: isolate;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  background: linear-gradient(160deg, #1e3a5f 0%, #191e27 100%);
+}
+/* Faint island outlines as decoration, kept low so the address stays readable */
+.st-mapfacade::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: .18;
+  background: var(--st-map-art) center 88% / 70% auto no-repeat;
+}
+.st-mapfacade__pin { display: flex; width: 64px; height: 64px; border-radius: 50%; align-items: center; justify-content: center; background: var(--st-lime); color: var(--st-navy); }
+.st-mapfacade__pin svg { width: 32px; height: 32px; stroke-width: 1.6; }
+.st-mapfacade__name { font-family: var(--st-display); font-size: 22px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.st-mapfacade__address { max-width: 380px; font-size: 16px; font-weight: 400; line-height: 1.5; }
+.st-mapfacade__actions { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: center; }
+.st-mapfacade__actions .st-pill { margin-top: 0; width: auto; padding: 0 28px; }
+.st-mapfacade__link { font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.st-mapfacade__link:hover { color: var(--st-lime); }
 .st-contact-hero__copy { padding-top: 34px; }
 .st-contact-hero__kicker {
   margin-top: 17px;
@@ -469,7 +487,7 @@
   padding-bottom: 47px;
 }
 .st-about__robot { position: relative; width: 720px; height: 720px; }
-.st-about__robot img { object-fit: contain; }
+.st-about__robot-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .st-about__headline {
   position: absolute; left: 0; right: 0; top: 416px;
   text-align: center; font-family: var(--st-display); font-size: 25px; font-weight: 700;
@@ -678,6 +696,14 @@
 .st-legal__body strong { font-family: var(--st-font-lead), sans-serif; font-weight: 900; letter-spacing: 1px; }
 .st-legal__body a { text-decoration: underline; }
 
+/* ---------- 404 ---------- */
+.st-notfound { background: linear-gradient(290deg, var(--st-lime-deep) 0%, #1e3a5f 100%); min-height: 640px; padding: 100px 20px 120px; text-align: center; }
+.st-notfound__code { font-family: var(--st-display); font-size: 160px; font-weight: 900; line-height: 1; color: transparent; -webkit-text-stroke: 2px #fff; }
+.st-notfound__title { margin-top: 20px; font-family: var(--st-display); font-size: 35px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+.st-notfound__text { margin-top: 16px; font-size: 18px; font-weight: 400; }
+.st-notfound__actions { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+@media (max-width: 767px) { .st-notfound__code { font-size: 96px; } .st-notfound__title { font-size: 24px; } }
+
 /* ---------- Tablet ---------- */
 @media (max-width: 1280px) {
   .st-hero { grid-template-columns: minmax(0, 46%) 1fr; padding-inline: 40px; }
@@ -743,7 +769,8 @@
   .st-pro-list__num { font-size: 50px; line-height: 1.2; margin-top: 0; }
   .st-pro-list__label { font-size: 15px; margin-top: 6px; }
   .st-service { min-height: 0; padding: 80px 20px; }
-  .st-service::before { background-attachment: scroll; }
+  /* Phones get the 960px version of each service background */
+  .st-service::before { background-attachment: scroll; background-image: var(--st-service-bg-sm); }
   .st-service__kicker { font-size: 24px; line-height: 1.3; }
   .st-service__title { font-size: 28px; line-height: 1.3; -webkit-text-stroke-width: 1.5px; }
   .st-service__list li { font-size: 16px; line-height: 24px; }

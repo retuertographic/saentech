@@ -7,6 +7,7 @@ import { heroSlides, INITIAL_PRODUCTS, products } from "./data";
 import { CircleCta, SocialIcons } from "./shared";
 import { asset } from "./asset";
 import { SiteShell } from "./SiteShell";
+import { StructuredData } from "./StructuredData";
 
 const benefits = [
   { icon: "icono-rayo.svg", label: "Envíos 24/48h" },
@@ -26,6 +27,7 @@ const steps = [
 export function SaentechHome() {
   return (
     <SiteShell>
+      <StructuredData />
       <div className="st-top">
         <Header />
         <section className="st-hero">

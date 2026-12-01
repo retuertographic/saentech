@@ -55,7 +55,10 @@ export function ProPage() {
         <section
           key={s.title}
           className={`st-service st-service--${i % 2 ? "gradient" : "navy"}`}
-          style={{ ["--st-service-bg" as string]: `url("${s.image}")` }}
+          style={{
+            ["--st-service-bg" as string]: `url("${s.image}")`,
+            ["--st-service-bg-sm" as string]: `url("${s.image.replace(/\.webp$/, "-960.webp")}")`,
+          }}
         >
           <p className="st-service__kicker">0{i + 1}. SERVICIO</p>
           <h3 className="st-service__title">{s.title}</h3>

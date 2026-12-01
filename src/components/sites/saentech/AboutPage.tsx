@@ -1,7 +1,7 @@
-import Image from "next/image";
 import { asset } from "./asset";
 import { Header } from "./Header";
 import { team } from "./pagesData";
+import { ResponsiveImg } from "./ResponsiveImg";
 import { RotatingHeadline } from "./RotatingHeadline";
 import { CircleCta, SocialIcons } from "./shared";
 import { SiteShell } from "./SiteShell";
@@ -21,12 +21,15 @@ export function AboutPage() {
         <Header />
         <section className="st-about">
           <div className="st-about__robot">
-            <Image
+            <ResponsiveImg
+              className="st-about__robot-img"
               src={asset("/sites/saentech/img/robotMesa-de-trabajo-9.webp")}
+              width={1159}
+              height={1487}
+              variants={[580]}
+              sizes="(max-width: 1024px) min(calc(100vw - 40px), 560px), 720px"
               alt=""
-              fill
-              sizes="(max-width: 767px) 100vw, 720px"
-              priority
+              fetchPriority="high"
             />
             <RotatingHeadline />
           </div>
@@ -64,7 +67,7 @@ export function AboutPage() {
         <ul className="st-team__grid">
           {team.map((m) => (
             <li key={m.name} className="st-team__card" tabIndex={0}>
-              <Image src={m.img} alt={m.name} width={276} height={394} sizes="276px" />
+              <ResponsiveImg src={m.img} width={351} height={501} variants={[276]} sizes="276px" alt={m.name} loading="lazy" />
               <div className="st-team__info">
                 <span className="st-team__name">{m.name}</span>
                 <h3 className="st-team__role">{m.role}</h3>
